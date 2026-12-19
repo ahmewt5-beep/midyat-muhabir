@@ -14,7 +14,16 @@
       "service": "midyat-muhabir"
     }
   ],
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://towyaslpxnfaxjbsdrrz.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_NEzJcznQbjN7VkkrTNrxKA__Tlbtv2O",
+    "NEXTAUTH_URL": "https://midyat-muhabir.ahmewt5.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://midyat-muhabir.ahmewt5.workers.dev"
+  },
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   }
 }
