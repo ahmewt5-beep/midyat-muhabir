@@ -2,9 +2,18 @@ import { NextAuthOptions, getServerSession } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma, hasDatabaseUrl } from "@/lib/prisma";
+import { supabaseSelect, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const EDITORIAL_ROLES = new Set(["ADMIN", "EDITOR"]);
+
+interface SupabaseUserRow {
+  id: string;
+  email: string;
+  name: string;
+  password_hash: string;
+  role: string;
+}
 
 export function isEditorialRole(role?: string | null): boolean {
   return Boolean(role && EDITORIAL_ROLES.has(role));
@@ -34,7 +43,7 @@ export const authOptions: NextAuthOptions = {
           );
         }
 
-        // 1. Gerçek PostgreSQL / Supabase veritabanı üzerinden doğrulama
+        // 1. Doğrudan PostgreSQL / Prisma bağlantısı varsa
         if (prisma && hasDatabaseUrl) {
           const user = await prisma.user.findUnique({
             where: { email },
@@ -57,7 +66,33 @@ export const authOptions: NextAuthOptions = {
           };
         }
 
-        // 2. YALNIZCA geliştirme ortamında ve DATABASE_URL bağlı değilken yerel önizleme girişi
+        // 2. Cloudflare Workers uyumlu HTTPS Supabase REST doğrulaması (SUPABASE_SERVICE_ROLE_KEY)
+        if (isSupabaseAdminConfigured()) {
+          const rows = await supabaseSelect<SupabaseUserRow>(
+            "users",
+            `select=id,email,name,password_hash,role&email=eq.${encodeURIComponent(email)}&limit=1`,
+            { revalidate: 0, useServiceRole: true }
+          );
+
+          const user = rows?.[0];
+          if (!user) {
+            throw new Error("E-posta veya şifre hatalı.");
+          }
+
+          const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+          if (!isPasswordValid) {
+            throw new Error("E-posta veya şifre hatalı.");
+          }
+
+          return {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            role: user.role,
+          };
+        }
+
+        // 3. YALNIZCA geliştirme ortamında ve hiçbir sunucu anahtarı bağlı değilken yerel önizleme girişi
         if (process.env.NODE_ENV !== "production") {
           const devPassword = process.env.DEV_ADMIN_PASSWORD || "MidyatMuhabir2026!";
           if (email === "admin@midyatmuhabir.com" && password === devPassword) {
@@ -105,7 +140,9 @@ export const authOptions: NextAuthOptions = {
   pages: {
     signIn: "/login",
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  get secret() {
+    return process.env.NEXTAUTH_SECRET;
+  },
 };
 
 export async function requireEditorialSession() {

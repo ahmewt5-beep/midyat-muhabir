@@ -4,7 +4,11 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getAllAdBanners } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { clampString, sanitizeUrl } from "@/lib/security";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import {
+  supabaseSelect,
+  supabaseMutate,
+  isSupabaseAdminConfigured,
+} from "@/lib/supabase-rest";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function GET() {
@@ -44,6 +48,19 @@ export async function PATCH(req: Request) {
           where: { id: body.id },
           data: { clicks: { increment: 1 } },
         });
+      } else if (isSupabaseAdminConfigured()) {
+        const rows = await supabaseSelect<{ clicks?: number }>(
+          "ad_banners",
+          `select=clicks&id=eq.${encodeURIComponent(body.id)}&limit=1`,
+          { revalidate: 0, useServiceRole: true }
+        );
+        const currentClicks = rows?.[0]?.clicks ?? 0;
+        await supabaseMutate(
+          "ad_banners",
+          "PATCH",
+          { clicks: currentClicks + 1 },
+          `id=eq.${encodeURIComponent(body.id)}`
+        );
       }
       return NextResponse.json({ ok: true });
     }
@@ -72,7 +89,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json(updated);
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const payload: Record<string, unknown> = { updated_at: new Date().toISOString() };
       if (title !== undefined) payload.title = title;
       if (imageUrl !== undefined) payload.image_url = imageUrl;

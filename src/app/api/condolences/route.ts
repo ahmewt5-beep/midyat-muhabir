@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getCondolences } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 
 export async function GET() {
   try {
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const inserted = await supabaseMutate("condolences", "POST", {
         deceased_name: deceasedName,
         date_of_death: validDate.toISOString(),
@@ -109,7 +109,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("condolences", "DELETE", undefined, `id=eq.${encodeURIComponent(id)}`);
       revalidatePath("/");
       revalidatePath("/taziyeler");

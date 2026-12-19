@@ -4,7 +4,7 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getPharmacies } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { updateDutyPharmaciesInDb } from "@/lib/pharmacy-scraper";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 
 export async function GET(req: Request) {
   try {
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const inserted = await supabaseMutate("pharmacies", "POST", {
         name,
         address,
@@ -123,7 +123,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json(updated);
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate(
         "pharmacies",
         "PATCH",
@@ -159,7 +159,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("pharmacies", "DELETE", undefined, `id=eq.${encodeURIComponent(id)}`);
       revalidatePath("/");
       revalidatePath("/ecza");

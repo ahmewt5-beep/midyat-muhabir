@@ -5,7 +5,7 @@ import { getColumnistsWithColumns } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { slugifyTr, buildUniqueSlug } from "@/lib/slugify";
 import { clampString, sanitizeUrl, isValidEmail } from "@/lib/security";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 
 export async function GET() {
   try {
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       slug = buildUniqueSlug(name, Date.now().toString(36).slice(-4));
       const inserted = await supabaseMutate("columnists", "POST", {
         name,
@@ -113,7 +113,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("columnists", "DELETE", undefined, `id=eq.${encodeURIComponent(id)}`);
       revalidatePath("/");
       revalidatePath("/yazarlar");

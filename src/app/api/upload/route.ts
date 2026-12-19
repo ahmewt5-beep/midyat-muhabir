@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { requireEditorialSession } from "@/lib/auth";
-import { uploadToSupabaseStorage, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { uploadToSupabaseStorage, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 import { slugifyTr } from "@/lib/slugify";
 import { verifyImageMagicBytes } from "@/lib/security";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     const folder = new Date().toISOString().slice(0, 7);
     const storagePath = `${folder}/${fileName}`;
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const publicUrl = await uploadToSupabaseStorage("news-media", storagePath, buffer, file.type);
       if (publicUrl) {
         return NextResponse.json({ url: publicUrl, storage: "supabase" }, { status: 201 });

@@ -6,7 +6,7 @@ import { requireEditorialSession } from "@/lib/auth";
 import { findCategoryByNameOrSlug } from "@/lib/site-config";
 import { slugifyTr, buildUniqueSlug } from "@/lib/slugify";
 import { pingGoogleIndexing } from "@/lib/google-ping";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 import { clampString, sanitizeUrl } from "@/lib/security";
 import type { HeadlineType } from "@/lib/mock-data";
 
@@ -157,7 +157,7 @@ export async function POST(req: Request) {
       );
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       slug = buildUniqueSlug(title, Date.now().toString(36).slice(-4));
       const inserted = await supabaseMutate<Record<string, unknown>>("news", "POST", {
         title,
@@ -178,6 +178,11 @@ export async function POST(req: Request) {
       revalidatePath("/");
       revalidatePath("/haberler");
       revalidatePath(`/kategori/${matchedCat.slug}`);
+      revalidatePath("/rss.xml");
+      revalidatePath("/news-sitemap.xml");
+
+      const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://midyatmuhabir.com";
+      await pingGoogleIndexing(`${baseUrl.replace(/\/$/, "")}/haberler/${slug}`);
 
       const row = inserted?.[0];
       return NextResponse.json(

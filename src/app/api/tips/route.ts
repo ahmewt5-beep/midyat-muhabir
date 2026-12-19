@@ -3,7 +3,7 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { requireEditorialSession } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { clampString, sanitizeUrl, isValidEmail } from "@/lib/security";
-import { supabaseSelect, supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseSelect, supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 
 interface RawSupabaseTip {
   id: string;
@@ -46,7 +46,7 @@ export async function GET() {
       );
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const rows = await supabaseSelect<RawSupabaseTip>(
         "citizen_tips",
         "select=*&order=created_at.desc&limit=100",
@@ -136,7 +136,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ id: created.id, success: true }, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const inserted = await supabaseMutate<{ id: string }>("citizen_tips", "POST", {
         sender_name: senderName,
         sender_phone: senderPhone,
@@ -179,7 +179,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate(
         "citizen_tips",
         "PATCH",
@@ -209,7 +209,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("citizen_tips", "DELETE", undefined, `id=eq.${encodeURIComponent(id)}`);
       return NextResponse.json({ success: true });
     }

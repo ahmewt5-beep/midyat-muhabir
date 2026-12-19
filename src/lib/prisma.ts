@@ -1,39 +1,9 @@
-import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
+// Cloudflare Workers & Edge-uyumlu veri katmanı:
+// Tüm canlı okuma, yazma, kimlik doğrulama ve Storage işlemleri `src/lib/supabase-rest.ts`
+// üzerinden doğrudan HTTPS Supabase PostgREST API ile çalışır (sıfır native Rust/TCP bağımlılığı).
+// Yerel Prisma şema & seed araçları (`prisma/schema.prisma`, `prisma/seed.ts`) korunur.
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | null | undefined;
-};
+import type { PrismaClient } from "@prisma/client";
 
-export const hasDatabaseUrl = Boolean(
-  process.env.DATABASE_URL &&
-    process.env.DATABASE_URL.trim().length > 0 &&
-    !process.env.DATABASE_URL.includes("dummy:dummy@localhost")
-);
-
-function createPrismaClient(): PrismaClient | null {
-  if (!hasDatabaseUrl) {
-    return null;
-  }
-
-  const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 5,
-    connectionTimeoutMillis: 5000,
-  });
-
-  const adapter = new PrismaPg(pool);
-
-  return new PrismaClient({
-    adapter,
-    log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
-  });
-}
-
-export const prisma: PrismaClient | null =
-  globalForPrisma.prisma !== undefined ? globalForPrisma.prisma : createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+export const hasDatabaseUrl = false;
+export const prisma: PrismaClient | null = null;

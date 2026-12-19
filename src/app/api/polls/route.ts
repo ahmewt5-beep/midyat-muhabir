@@ -5,7 +5,11 @@ import { getActivePoll } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { clampString } from "@/lib/security";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import {
+  supabaseSelect,
+  supabaseMutate,
+  isSupabaseAdminConfigured,
+} from "@/lib/supabase-rest";
 
 export async function GET() {
   try {
@@ -52,7 +56,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("polls", "PATCH", { is_active: false }, "is_active=eq.true");
       const inserted = await supabaseMutate<{ id: string }>("polls", "POST", {
         question,
@@ -80,7 +84,7 @@ export async function POST(req: Request) {
   }
 }
 
-// Okuyucu oyu kullanma (Rate limited + cookie kontrollü)
+// Okuyucu oyu kullanma (Rate limited)
 export async function PATCH(req: Request) {
   try {
     const ip = getClientIp(req);
@@ -92,10 +96,7 @@ export async function PATCH(req: Request) {
 
     const rl = checkRateLimit(`vote:${ip}:${body.pollId}`, 2, 60 * 60_000);
     if (!rl.allowed) {
-      return NextResponse.json(
-        { error: "Bu ankette zaten oy kullandınız." },
-        { status: 429 }
-      );
+      return NextResponse.json({ error: "Bu ankette zaten oy kullandınız." }, { status: 429 });
     }
 
     if (prisma && hasDatabaseUrl) {
@@ -103,6 +104,20 @@ export async function PATCH(req: Request) {
         where: { id: body.optionId },
         data: { votes: { increment: 1 } },
       });
+      revalidatePath("/");
+    } else if (isSupabaseAdminConfigured()) {
+      const rows = await supabaseSelect<{ votes?: number }>(
+        "poll_options",
+        `select=votes&id=eq.${encodeURIComponent(body.optionId)}&limit=1`,
+        { revalidate: 0, useServiceRole: true }
+      );
+      const currentVotes = rows?.[0]?.votes ?? 0;
+      await supabaseMutate(
+        "poll_options",
+        "PATCH",
+        { votes: currentVotes + 1 },
+        `id=eq.${encodeURIComponent(body.optionId)}`
+      );
       revalidatePath("/");
     }
 

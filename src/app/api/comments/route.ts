@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions, requireEditorialSession } from "@/lib/auth";
 import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getApprovedComments } from "@/lib/data";
-import { supabaseSelect, supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseSelect, supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { clampString, isValidEmail } from "@/lib/security";
 
@@ -50,7 +50,7 @@ export async function GET(req: Request) {
         );
       }
 
-      if (hasSupabaseAdmin) {
+      if (isSupabaseAdminConfigured()) {
         const rows = await supabaseSelect<RawSupabaseComment>(
           "comments",
           "select=*&order=is_approved.asc,created_at.desc&limit=150",
@@ -137,7 +137,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const inserted = await supabaseMutate("comments", "POST", {
         news_id: newsId,
         column_id: columnId,
@@ -187,7 +187,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json(updated);
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate(
         "comments",
         "PATCH",
@@ -222,7 +222,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("comments", "DELETE", undefined, `id=eq.${encodeURIComponent(id)}`);
       revalidatePath("/haberler");
       return NextResponse.json({ success: true });

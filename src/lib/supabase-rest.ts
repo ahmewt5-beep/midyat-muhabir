@@ -1,36 +1,58 @@
-// Lightweight Supabase PostgREST + Storage client (zero extra bundle weight)
+// Lightweight Supabase PostgREST + Storage client (Cloudflare Workers & Node.js native)
+// Env değişkenleri Cloudflare Workers runtime secret uyumu için her istekte dinamik okunur.
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") || "";
-const SUPABASE_PUBLISHABLE_KEY =
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "";
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+export function getSupabaseUrl(): string {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") || "";
+}
 
-export const hasSupabasePublic = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
-export const hasSupabaseAdmin = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
+export function getSupabasePublishableKey(): string {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    ""
+  );
+}
+
+export function getSupabaseServiceRoleKey(): string {
+  return process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+}
+
+export function isSupabasePublicConfigured(): boolean {
+  return Boolean(getSupabaseUrl() && getSupabasePublishableKey());
+}
+
+export function isSupabaseAdminConfigured(): boolean {
+  return Boolean(getSupabaseUrl() && getSupabaseServiceRoleKey());
+}
 
 export async function supabaseSelect<T>(
   table: string,
   queryString = "select=*",
   options?: { revalidate?: number; useServiceRole?: boolean }
 ): Promise<T[] | null> {
-  const apiKey =
-    options?.useServiceRole && SUPABASE_SERVICE_ROLE_KEY
-      ? SUPABASE_SERVICE_ROLE_KEY
-      : SUPABASE_PUBLISHABLE_KEY;
+  const supabaseUrl = getSupabaseUrl();
+  const serviceKey = getSupabaseServiceRoleKey();
+  const pubKey = getSupabasePublishableKey();
+  const apiKey = options?.useServiceRole && serviceKey ? serviceKey : pubKey;
 
-  if (!SUPABASE_URL || !apiKey) return null;
+  if (!supabaseUrl || !apiKey) return null;
 
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${queryString}`, {
+    const fetchOpts: RequestInit & { next?: { revalidate: number } } = {
       headers: {
         apikey: apiKey,
         Authorization: `Bearer ${apiKey}`,
         Accept: "application/json",
       },
-      next: { revalidate: options?.revalidate ?? 60 },
-    });
+    };
+
+    if (options?.revalidate === 0 || options?.useServiceRole) {
+      fetchOpts.cache = "no-store";
+    } else {
+      fetchOpts.next = { revalidate: options?.revalidate ?? 60 };
+    }
+
+    const res = await fetch(`${supabaseUrl}/rest/v1/${table}?${queryString}`, fetchOpts);
 
     if (!res.ok) {
       return null;
@@ -49,15 +71,17 @@ export async function supabaseMutate<T>(
   body?: Record<string, unknown>,
   filterQuery?: string
 ): Promise<T[] | null> {
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return null;
+  const supabaseUrl = getSupabaseUrl();
+  const serviceKey = getSupabaseServiceRoleKey();
+  if (!supabaseUrl || !serviceKey) return null;
 
   const qs = filterQuery ? `?${filterQuery}` : "";
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${qs}`, {
+    const res = await fetch(`${supabaseUrl}/rest/v1/${table}${qs}`, {
       method,
       headers: {
-        apikey: SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
         "Content-Type": "application/json",
         Prefer: "return=representation",
       },
@@ -85,13 +109,15 @@ export async function uploadToSupabaseStorage(
   buffer: Buffer,
   contentType: string
 ): Promise<string | null> {
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return null;
+  const supabaseUrl = getSupabaseUrl();
+  const serviceKey = getSupabaseServiceRoleKey();
+  if (!supabaseUrl || !serviceKey) return null;
 
-  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${filePath}`, {
+  const res = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${filePath}`, {
     method: "POST",
     headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
       "Content-Type": contentType,
       "x-upsert": "true",
     },
@@ -104,5 +130,5 @@ export async function uploadToSupabaseStorage(
     throw new Error(`Storage upload failed (${res.status}): ${errText}`);
   }
 
-  return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${filePath}`;
+  return `${supabaseUrl}/storage/v1/object/public/${bucket}/${filePath}`;
 }

@@ -30,13 +30,13 @@ Midyat, Mardin ve bölgeden güncel haberler, köşe yazıları, foto galeriler,
    npm run db:seed
    ```
 
-## Canlı Yayın (Node.js / Sunucu + Supabase)
-1. Projeyi GitHub deposuna gönderin ve sunucunuza çekin (`git clone`).
-2. `.env.example` içindeki ortam değişkenlerini sunucuda tanımlayın (`NEXT_PUBLIC_SITE_URL` ve `NEXTAUTH_URL` canlı alan adınız olmalıdır).
-3. Üretim derlemesini alıp başlatın:
-   ```bash
-   npm install
-   npm run build
-   npm run start
-   ```
+## Ücretsiz Canlı Yayın (Cloudflare Workers + Supabase)
+1. Cloudflare Dashboard → **Workers & Pages → Create → Workers → Connect to Git** bölümünden GitHub deposunu seçin.
+2. **Build command:** `npm run cf:build` | **Deploy command:** `npx opennextjs-cloudflare deploy`
+3. Cloudflare Worker **Settings → Variables and Secrets** altına şu değişkenleri ekleyin:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` *(Secret)*
+   - `NEXTAUTH_SECRET` *(Secret — en az 32 karakter rastgele)*
+   - `NEXTAUTH_URL` ve `NEXT_PUBLIC_SITE_URL` *(canlı alan adınız / `.workers.dev` adresiniz)*
 4. Supabase projesinde tüm tablolar, RLS politikaları ve `news-media` Storage kovası hazır haldedir.

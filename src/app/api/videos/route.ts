@@ -4,7 +4,7 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getVideoNews } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { slugifyTr, buildUniqueSlug } from "@/lib/slugify";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 import { clampString, sanitizeUrl } from "@/lib/security";
 
 export async function GET() {
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       slug = buildUniqueSlug(title, Date.now().toString(36).slice(-4));
       const inserted = await supabaseMutate("video_news", "POST", {
         title,
@@ -104,7 +104,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("video_news", "DELETE", undefined, `id=eq.${encodeURIComponent(id)}`);
       revalidatePath("/");
       revalidatePath("/video");

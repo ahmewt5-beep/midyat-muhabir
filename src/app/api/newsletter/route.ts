@@ -3,7 +3,7 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { requireEditorialSession } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { clampString, isValidEmail } from "@/lib/security";
-import { supabaseSelect, supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseSelect, supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 
 export async function GET() {
   try {
@@ -15,7 +15,7 @@ export async function GET() {
       return NextResponse.json({ count });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const rows = await supabaseSelect<{ id: string }>(
         "newsletter_subscribers",
         "select=id&is_active=eq.true",
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true, message: "Sabah bültenine kaydınız tamamlandı." }, { status: 201 });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       try {
         await supabaseMutate("newsletter_subscribers", "POST", { email, is_active: true });
       } catch {

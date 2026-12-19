@@ -4,7 +4,7 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { clampString, isValidEmail } from "@/lib/security";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 
 export async function GET() {
   try {
@@ -65,7 +65,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json(next);
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate(
         "site_settings",
         "PATCH",

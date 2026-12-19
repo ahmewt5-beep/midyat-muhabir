@@ -5,7 +5,7 @@
 // 3) Ağ çevrimdışıysa yedek mock-data
 
 import { prisma, hasDatabaseUrl } from "@/lib/prisma";
-import { supabaseSelect, hasSupabasePublic } from "@/lib/supabase-rest";
+import { supabaseSelect, isSupabasePublicConfigured } from "@/lib/supabase-rest";
 import { siteConfig } from "@/lib/site-config";
 import {
   NewsItem,
@@ -224,7 +224,7 @@ export async function getPublishedNews(filters?: {
     }
   }
 
-  if (!items && hasSupabasePublic) {
+  if (!items && isSupabasePublicConfigured()) {
     const params = ["select=*", "order=display_order.asc,published_at.desc"];
     if (!filters?.includeUnpublished) params.push("is_published=eq.true");
     if (filters?.headlineType) params.push(`headline_type=eq.${encodeURIComponent(filters.headlineType)}`);
@@ -297,7 +297,7 @@ export async function getNewsBySlug(slug: string): Promise<NewsItem | null> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseNewsRow>(
       "news",
       `select=*&slug=eq.${encodeURIComponent(slug)}&is_published=eq.true&limit=1`,
@@ -356,7 +356,7 @@ export async function getColumnistsWithColumns(): Promise<Columnist[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseColumnistRow>(
       "columnists",
       "select=*,columns(*)&is_active=eq.true&order=created_at.asc",
@@ -444,7 +444,7 @@ export async function getPhotoGalleries(): Promise<PhotoGalleryItem[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseGalleryRow>(
       "photo_galleries",
       "select=*,gallery_photos(*)&is_published=eq.true&order=created_at.desc",
@@ -504,7 +504,7 @@ export async function getVideoNews(): Promise<VideoNewsItem[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseVideoRow>(
       "video_news",
       "select=*&is_published=eq.true&order=created_at.desc",
@@ -558,7 +558,7 @@ export async function getCondolences(limit = 50): Promise<CondolenceItem[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseCondolenceRow>(
       "condolences",
       `select=*&order=date_of_death.desc&limit=${limit}`,
@@ -606,7 +606,7 @@ export async function getPharmacies(onlyDuty = true): Promise<PharmacyItem[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const qs = onlyDuty
       ? "select=*&is_duty=eq.true&order=name.asc"
       : "select=*&order=is_duty.desc,name.asc";
@@ -655,7 +655,7 @@ export async function getTouristPlaces(): Promise<TouristPlaceItem[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseTouristRow>(
       "tourist_places",
       "select=*&order=name.asc",
@@ -705,7 +705,7 @@ export async function getActiveAdBanner(placement: AdPlacement): Promise<AdBanne
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseAdRow>(
       "ad_banners",
       `select=*&placement=eq.${encodeURIComponent(placement)}&is_active=eq.true&limit=1`,
@@ -757,7 +757,7 @@ export async function getApprovedComments(target: {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const filter = target.newsId
       ? `news_id=eq.${encodeURIComponent(target.newsId)}`
       : target.columnId
@@ -924,7 +924,7 @@ export async function getSiteSettings(): Promise<SiteSettingsData> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseSiteSettingRow>(
       "site_settings",
       "select=*&key=eq.default&limit=1",
@@ -978,7 +978,7 @@ export async function getActivePoll(): Promise<PollItem | null> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabasePollRow>(
       "polls",
       "select=*,poll_options(*)&is_active=eq.true&order=created_at.desc&limit=1",
@@ -1028,7 +1028,7 @@ export async function getAllAdBanners(): Promise<AdBannerWithClicks[]> {
     }
   }
 
-  if (hasSupabasePublic) {
+  if (isSupabasePublicConfigured()) {
     const rows = await supabaseSelect<SupabaseAdWithClicksRow>(
       "ad_banners",
       "select=*&order=created_at.asc",

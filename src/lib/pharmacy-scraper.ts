@@ -1,5 +1,6 @@
 import { prisma } from "./prisma";
 import { slugifyTr } from "./slugify";
+import { supabaseMutate, isSupabaseAdminConfigured } from "./supabase-rest";
 
 export async function scrapeMidyatPharmacies() {
   try {
@@ -55,40 +56,76 @@ export async function scrapeMidyatPharmacies() {
 }
 
 export async function updateDutyPharmaciesInDb() {
-  if (!prisma) return;
-
   const pharmacies = await scrapeMidyatPharmacies();
 
-  await prisma.pharmacy.updateMany({
-    where: { isDuty: true },
-    data: { isDuty: false },
-  });
-
-  for (const p of pharmacies) {
-    const coords = getPharmacyCoordinates(p.name);
-    const id = `ph_${slugifyTr(p.name)}`;
-
-    await prisma.pharmacy.upsert({
-      where: { id },
-      update: {
-        isDuty: true,
-        dutyDate: new Date(),
-        address: p.address,
-        phone: p.phone,
-        latitude: coords.lat,
-        longitude: coords.lng,
-      },
-      create: {
-        id,
-        name: p.name,
-        address: p.address,
-        phone: p.phone,
-        latitude: coords.lat,
-        longitude: coords.lng,
-        isDuty: true,
-        dutyDate: new Date(),
-      },
+  if (prisma) {
+    await prisma.pharmacy.updateMany({
+      where: { isDuty: true },
+      data: { isDuty: false },
     });
+
+    for (const p of pharmacies) {
+      const coords = getPharmacyCoordinates(p.name);
+      const id = `ph_${slugifyTr(p.name)}`;
+
+      await prisma.pharmacy.upsert({
+        where: { id },
+        update: {
+          isDuty: true,
+          dutyDate: new Date(),
+          address: p.address,
+          phone: p.phone,
+          latitude: coords.lat,
+          longitude: coords.lng,
+        },
+        create: {
+          id,
+          name: p.name,
+          address: p.address,
+          phone: p.phone,
+          latitude: coords.lat,
+          longitude: coords.lng,
+          isDuty: true,
+          dutyDate: new Date(),
+        },
+      });
+    }
+    return;
+  }
+
+  if (isSupabaseAdminConfigured()) {
+    await supabaseMutate("pharmacies", "PATCH", { is_duty: false }, "is_duty=eq.true");
+    const nowIso = new Date().toISOString();
+    for (const p of pharmacies) {
+      const coords = getPharmacyCoordinates(p.name);
+      const id = `ph_${slugifyTr(p.name)}`;
+      try {
+        await supabaseMutate(
+          "pharmacies",
+          "PATCH",
+          {
+            is_duty: true,
+            duty_date: nowIso,
+            address: p.address,
+            phone: p.phone,
+            latitude: coords.lat,
+            longitude: coords.lng,
+          },
+          `id=eq.${encodeURIComponent(id)}`
+        );
+      } catch {
+        await supabaseMutate("pharmacies", "POST", {
+          id,
+          name: p.name,
+          address: p.address,
+          phone: p.phone,
+          latitude: coords.lat,
+          longitude: coords.lng,
+          is_duty: true,
+          duty_date: nowIso,
+        });
+      }
+    }
   }
 }
 

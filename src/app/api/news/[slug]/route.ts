@@ -4,7 +4,7 @@ import { prisma, hasDatabaseUrl } from "@/lib/prisma";
 import { getNewsBySlug } from "@/lib/data";
 import { requireEditorialSession } from "@/lib/auth";
 import { findCategoryByNameOrSlug } from "@/lib/site-config";
-import { supabaseMutate, hasSupabaseAdmin } from "@/lib/supabase-rest";
+import { supabaseMutate, isSupabaseAdminConfigured } from "@/lib/supabase-rest";
 import { clampString, sanitizeUrl } from "@/lib/security";
 import type { HeadlineType } from "@/lib/mock-data";
 
@@ -125,7 +125,7 @@ export async function PATCH(request: Request, { params }: RouteParams) {
       });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       const payload: Record<string, unknown> = { updated_at: new Date().toISOString() };
       if (cleanTitle) payload.title = cleanTitle;
       if (cleanSummary) payload.summary = cleanSummary;
@@ -179,7 +179,7 @@ export async function DELETE(_request: Request, { params }: RouteParams) {
       return NextResponse.json({ success: true, slug: deleted.slug });
     }
 
-    if (hasSupabaseAdmin) {
+    if (isSupabaseAdminConfigured()) {
       await supabaseMutate("news", "DELETE", undefined, `slug=eq.${encodeURIComponent(slug)}`);
       revalidatePath("/");
       revalidatePath("/haberler");
