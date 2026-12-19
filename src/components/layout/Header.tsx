@@ -169,7 +169,7 @@ export default function Header({ headerAd = null }: HeaderProps) {
                 {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
 
-              {session ? (
+              {session && (
                 <div className="relative">
                   <button
                     type="button"
@@ -206,14 +206,6 @@ export default function Header({ headerAd = null }: HeaderProps) {
                     </div>
                   )}
                 </div>
-              ) : (
-                <Link
-                  href="/login"
-                  className="flex items-center space-x-1.5 px-3 py-1.5 bg-red-600 text-white hover:bg-red-700 text-xs font-black tracking-wider transition-colors"
-                >
-                  <User className="h-3.5 w-3.5" />
-                  <span>GİRİŞ</span>
-                </Link>
               )}
             </div>
           </div>

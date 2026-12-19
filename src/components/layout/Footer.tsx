@@ -199,11 +199,6 @@ export default function Footer({ settings }: FooterProps) {
                   Erişim Sözleşmesi (EULA)
                 </Link>
               </li>
-              <li>
-                <Link href="/login" className="text-neutral-400 hover:text-white transition-colors">
-                  Yazı İşleri / Editör Girişi
-                </Link>
-              </li>
             </ul>
           </div>
         </div>

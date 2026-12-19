@@ -8,6 +8,16 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "routes": [
+    {
+      "pattern": "midyatmuhabir.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.midyatmuhabir.com",
+      "custom_domain": true
+    }
+  ],
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
@@ -17,8 +27,8 @@
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://towyaslpxnfaxjbsdrrz.supabase.co",
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_NEzJcznQbjN7VkkrTNrxKA__Tlbtv2O",
-    "NEXTAUTH_URL": "https://midyat-muhabir.ahmewt5.workers.dev",
-    "NEXT_PUBLIC_SITE_URL": "https://midyat-muhabir.ahmewt5.workers.dev"
+    "NEXTAUTH_URL": "https://midyatmuhabir.com",
+    "NEXT_PUBLIC_SITE_URL": "https://midyatmuhabir.com"
   },
   "observability": {
     "enabled": true,
