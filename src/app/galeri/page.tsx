@@ -18,8 +18,8 @@ export default async function PhotoGalleryIndexPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex items-center space-x-3 pb-3 mb-8 border-b-2 border-black dark:border-white">
-        <div className="p-2 bg-black dark:bg-white text-white dark:text-black">
+      <div className="flex items-center space-x-3 pb-3 mb-8 border-b-2 border-blue-600">
+        <div className="p-2 bg-blue-600 text-white">
           <Camera className="h-5 w-5" />
         </div>
         <div>
@@ -48,7 +48,7 @@ export default async function PhotoGalleryIndexPage() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute top-3 right-3 bg-black text-white text-[10px] font-black px-2.5 py-1 flex items-center space-x-1">
+                <div className="absolute top-3 right-3 bg-blue-600 text-white text-[10px] font-black px-2.5 py-1 flex items-center space-x-1">
                   <Camera className="h-3.5 w-3.5" />
                   <span>{item.itemCount} FOTOĞRAF</span>
                 </div>

@@ -80,7 +80,7 @@ export default function NewsletterWidget({ variant = "sidebar" }: NewsletterWidg
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-white text-black hover:bg-neutral-200 text-xs font-black uppercase tracking-wider whitespace-nowrap cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 bg-red-600 text-white hover:bg-red-700 text-xs font-black uppercase tracking-wider whitespace-nowrap cursor-pointer disabled:opacity-50"
             >
               {loading ? "..." : "Abone Ol"}
             </button>
@@ -102,9 +102,9 @@ export default function NewsletterWidget({ variant = "sidebar" }: NewsletterWidg
   }
 
   return (
-    <section className="bg-black text-white p-5 border border-neutral-800 space-y-3">
-      <div className="flex items-center space-x-2 border-b border-neutral-800 pb-2.5">
-        <Mail className="h-4 w-4 text-white" />
+    <section className="bg-slate-950 text-white p-5 border-t-4 border-t-red-600 border border-slate-800 space-y-3">
+      <div className="flex items-center space-x-2 border-b border-slate-800 pb-2.5">
+        <Mail className="h-4 w-4 text-red-500" />
         <h3 className="text-xs font-black uppercase tracking-[0.18em]">
           GÜNÜN ÖZETİ E-BÜLTEN
         </h3>
@@ -146,7 +146,7 @@ export default function NewsletterWidget({ variant = "sidebar" }: NewsletterWidg
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center space-x-1.5 py-2.5 bg-white text-black hover:bg-neutral-200 text-xs font-black uppercase tracking-widest transition-colors cursor-pointer disabled:opacity-50"
+            className="w-full flex items-center justify-center space-x-1.5 py-2.5 bg-red-600 text-white hover:bg-red-700 text-xs font-black uppercase tracking-widest transition-colors cursor-pointer disabled:opacity-50"
           >
             <span>{loading ? "Kaydediliyor..." : "Ücretsiz Abone Ol"}</span>
             <ArrowRight className="h-3.5 w-3.5" />

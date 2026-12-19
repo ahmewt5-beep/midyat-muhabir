@@ -52,14 +52,14 @@ export default function TopInfoBar() {
           {/* Sol: Tarih ve Midyat Canlı Hava Durumu */}
           <div className="flex items-center space-x-3 divide-x divide-neutral-800">
             <div className="flex items-center space-x-1.5 text-neutral-300 font-medium">
-              <Calendar className="h-3.5 w-3.5 text-white" />
+              <Calendar className="h-3.5 w-3.5 text-red-500" />
               <span className="truncate">{dateLabel || "Midyat Baskısı"}</span>
             </div>
 
             <div className="pl-3 flex items-center space-x-1.5 text-white">
-              <Sun className="h-3.5 w-3.5 text-neutral-200" />
+              <Sun className="h-3.5 w-3.5 text-amber-400" />
               <span className="font-bold">{weather.city}:</span>
-              <span className="font-black">{weather.degree}°C</span>
+              <span className="font-black text-amber-300">{weather.degree}°C</span>
               <span className="hidden sm:inline text-[11px] text-neutral-400">
                 ({weather.condition})
               </span>
@@ -75,11 +75,15 @@ export default function TopInfoBar() {
               >
                 <span className="font-bold text-neutral-400">{item.name}</span>
                 <span className="font-black text-white">{item.value}</span>
-                <span className="inline-flex items-center text-[10px] font-semibold text-neutral-400">
+                <span
+                  className={`inline-flex items-center text-[10px] font-bold ${
+                    item.isUp ? "text-emerald-400" : "text-red-400"
+                  }`}
+                >
                   {item.isUp ? (
-                    <ArrowUpRight className="h-3 w-3 text-white" />
+                    <ArrowUpRight className="h-3 w-3" />
                   ) : (
-                    <ArrowDownRight className="h-3 w-3 text-neutral-500" />
+                    <ArrowDownRight className="h-3 w-3" />
                   )}
                   <span className="hidden xl:inline">{item.change}</span>
                 </span>
@@ -91,15 +95,15 @@ export default function TopInfoBar() {
           <div className="hidden md:flex items-center space-x-3 text-[11px] font-semibold">
             <Link
               href="/ihbar"
-              className="px-2 py-0.5 bg-white text-black font-black uppercase tracking-wider hover:bg-neutral-200 transition-colors"
+              className="px-2.5 py-0.5 bg-red-600 text-white font-black uppercase tracking-wider hover:bg-red-700 transition-colors"
             >
               İhbar Hattı
             </Link>
             <Link
               href="/ecza"
-              className="flex items-center space-x-1 text-neutral-300 hover:text-white transition-colors"
+              className="flex items-center space-x-1 text-neutral-200 hover:text-red-400 transition-colors"
             >
-              <Moon className="h-3 w-3" />
+              <Moon className="h-3 w-3 text-red-500" />
               <span>Nöbetçi Eczane</span>
             </Link>
             <span className="text-neutral-700">|</span>

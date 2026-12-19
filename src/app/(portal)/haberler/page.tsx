@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, ArrowRight, Newspaper, Clock, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { getPublishedNews } from "@/lib/data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, getCategoryColor } from "@/lib/site-config";
 import AdBanner from "@/components/ads/AdBanner";
 
 export const metadata: Metadata = {
@@ -97,7 +97,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover"
                 />
-                <div className="absolute top-3 left-3 bg-black text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest">
+                <div className="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest">
                   ÖNE ÇIKAN
                 </div>
               </div>
@@ -159,7 +159,9 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                        <span className="absolute bottom-2 left-2 bg-black text-white text-[10px] font-black uppercase px-2 py-0.5">
+                        <span
+                          className={`absolute bottom-2 left-2 ${getCategoryColor(article.categorySlug).badge} text-[10px] font-black uppercase px-2 py-0.5`}
+                        >
                           {article.category}
                         </span>
                       </div>

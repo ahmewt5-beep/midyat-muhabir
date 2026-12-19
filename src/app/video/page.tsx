@@ -18,8 +18,8 @@ export default async function VideoIndexPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex items-center space-x-3 pb-3 mb-8 border-b-2 border-black dark:border-white">
-        <div className="p-2 bg-black dark:bg-white text-white dark:text-black">
+      <div className="flex items-center space-x-3 pb-3 mb-8 border-b-2 border-red-600">
+        <div className="p-2 bg-red-600 text-white">
           <Video className="h-5 w-5" />
         </div>
         <div>
@@ -49,8 +49,8 @@ export default async function VideoIndexPage() {
                   className="object-cover group-hover:scale-105 opacity-90 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="h-12 w-12 rounded-full bg-white text-black flex items-center justify-center group-hover:scale-110 shadow transition-transform">
-                    <Play className="h-5 w-5 fill-black ml-0.5" />
+                  <div className="h-12 w-12 rounded-full bg-red-600 text-white flex items-center justify-center group-hover:scale-110 shadow transition-transform">
+                    <Play className="h-5 w-5 fill-white ml-0.5" />
                   </div>
                 </div>
                 <span className="absolute bottom-2 right-2 bg-black text-white text-[10px] font-mono font-bold px-2 py-0.5">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, RefreshCw, ArrowLeft, ArrowRight, Eye, Tag } from "lucide-react";
 import { getNewsBySlug, getPublishedNews, getApprovedComments } from "@/lib/data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, getCategoryColor } from "@/lib/site-config";
 import { formatTurkishDateTime } from "@/lib/time";
 import AdBanner from "@/components/ads/AdBanner";
 import JsonLd from "@/components/layout/JsonLd";
@@ -139,12 +139,12 @@ export default async function NewsDetailPage({ params }: PageProps) {
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <Link
               href={`/kategori/${article.categorySlug}`}
-              className="bg-black dark:bg-white text-white dark:text-black text-[10px] font-black px-3 py-1 uppercase tracking-widest"
+              className={`${getCategoryColor(article.categorySlug).badge} text-[10px] font-black px-3 py-1 uppercase tracking-widest`}
             >
               {article.category}
             </Link>
             {isExclusive && (
-              <span className="border-2 border-black dark:border-white bg-white dark:bg-black text-black dark:text-white text-[10px] font-black px-2.5 py-0.5 uppercase tracking-widest">
+              <span className="border-2 border-red-600 bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-black px-2.5 py-0.5 uppercase tracking-widest">
                 ÖZEL HABER
               </span>
             )}

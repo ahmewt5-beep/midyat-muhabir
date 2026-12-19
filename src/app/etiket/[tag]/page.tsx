@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Hash, Clock, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { getNewsByTag } from "@/lib/data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, getCategoryColor } from "@/lib/site-config";
 import { formatTurkishDate } from "@/lib/time";
 import JsonLd from "@/components/layout/JsonLd";
 
@@ -109,7 +109,9 @@ export default async function TagArchivePage({ params, searchParams }: PageProps
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 bg-black text-white text-[10px] font-black uppercase tracking-wider">
+                  <span
+                    className={`absolute top-2 left-2 px-2 py-0.5 ${getCategoryColor(article.categorySlug).badge} text-[10px] font-black uppercase tracking-wider`}
+                  >
                     {article.category}
                   </span>
                 </div>

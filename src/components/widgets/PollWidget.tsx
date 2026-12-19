@@ -70,14 +70,14 @@ export default function PollWidget({ initialPoll }: PollWidgetProps) {
 
   return (
     <section className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5">
-      <div className="flex items-center justify-between border-b-2 border-black dark:border-white pb-2.5 mb-4">
+      <div className="flex items-center justify-between border-b-2 border-blue-600 pb-2.5 mb-4">
         <div className="flex items-center space-x-2">
-          <BarChart3 className="h-4 w-4 text-black dark:text-white" />
+          <BarChart3 className="h-4 w-4 text-blue-600" />
           <h3 className="text-xs font-black uppercase tracking-[0.18em] text-black dark:text-white">
             GÜNÜN ANKETİ
           </h3>
         </div>
-        <span className="text-[10px] font-bold text-neutral-500 uppercase">
+        <span className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase">
           {totalVotes} Oy
         </span>
       </div>
@@ -110,7 +110,7 @@ export default function PollWidget({ initialPoll }: PollWidgetProps) {
                 <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-500 ${
-                      isMine ? "bg-black dark:bg-white" : "bg-neutral-500 dark:bg-neutral-400"
+                      isMine ? "bg-blue-600" : "bg-neutral-400 dark:bg-neutral-600"
                     }`}
                     style={{ width: `${pct}%` }}
                   />
@@ -154,7 +154,7 @@ export default function PollWidget({ initialPoll }: PollWidgetProps) {
           <button
             type="submit"
             disabled={!selectedId || submitting}
-            className="w-full mt-2 py-2.5 bg-black dark:bg-white text-white dark:text-black text-xs font-black uppercase tracking-widest hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="w-full mt-2 py-2.5 bg-blue-600 text-white text-xs font-black uppercase tracking-widest hover:bg-blue-700 transition-colors disabled:opacity-40 cursor-pointer"
           >
             {submitting ? "Kaydediliyor..." : "Oyunu Kullan"}
           </button>

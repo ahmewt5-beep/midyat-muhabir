@@ -9,17 +9,17 @@ interface BrandLogoProps {
 export default function BrandLogo({ inverted = false, compact = false }: BrandLogoProps) {
   return (
     <Link href="/" className="inline-flex items-center space-x-3 group select-none">
-      {/* Monokrom Siyah-Beyaz MM Basın Mührü */}
+      {/* Monokrom Siyah-Beyaz Tek M Basın Mührü */}
       <div
-        className={`flex items-center justify-center border-2 font-masthead font-black tracking-tighter transition-transform group-hover:scale-[1.03] ${
-          compact ? "h-9 w-9 text-sm" : "h-12 w-12 text-lg"
+        className={`flex items-center justify-center border-2 font-masthead font-black tracking-tight transition-transform group-hover:scale-[1.03] ${
+          compact ? "h-9 w-9 text-lg" : "h-12 w-12 text-2xl"
         } ${
           inverted
             ? "bg-white text-black border-white"
             : "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
         }`}
       >
-        MM
+        M
       </div>
 
       {/* Klasik Siyah-Beyaz Gazete Masthead Yazısı */}

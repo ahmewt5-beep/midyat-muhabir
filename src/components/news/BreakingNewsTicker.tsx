@@ -35,14 +35,14 @@ export default function BreakingNewsTicker({ items }: BreakingNewsTickerProps) {
   };
 
   return (
-    <div className="bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
+    <div className="bg-red-50/70 dark:bg-neutral-950 border-b border-red-200 dark:border-red-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center h-11">
-          {/* Monokrom Siyah-Beyaz SON DAKİKA Rozeti */}
-          <div className="flex-shrink-0 flex items-center bg-black dark:bg-white text-white dark:text-black px-3 sm:px-4 py-1.5 font-black text-[11px] sm:text-xs tracking-widest uppercase">
+          {/* Klasik Kırmızı SON DAKİKA Rozeti */}
+          <div className="flex-shrink-0 flex items-center bg-red-600 text-white px-3 sm:px-4 py-1.5 font-black text-[11px] sm:text-xs tracking-widest uppercase shadow-xs">
             <span className="relative flex h-2 w-2 mr-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white dark:bg-black opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-white dark:bg-black"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
             </span>
             <span>SON DAKİKA</span>
           </div>
@@ -51,9 +51,9 @@ export default function BreakingNewsTicker({ items }: BreakingNewsTickerProps) {
           <div className="flex-1 overflow-hidden px-3 sm:px-4">
             <Link
               href={`/haberler/${currentItem.slug}`}
-              className="group flex items-center space-x-2 text-neutral-900 dark:text-neutral-100 hover:underline font-bold text-xs sm:text-sm tracking-tight truncate"
+              className="group flex items-center space-x-2 text-neutral-900 dark:text-neutral-100 hover:text-red-700 dark:hover:text-red-400 font-bold text-xs sm:text-sm tracking-tight truncate transition-colors"
             >
-              <span className="text-[11px] font-mono text-neutral-400 hidden sm:inline flex-shrink-0">
+              <span className="text-[11px] font-mono text-red-600 dark:text-red-400 font-bold hidden sm:inline flex-shrink-0">
                 {formatRelativeTimeTr(currentItem.createdAt)}
               </span>
               <span className="truncate">{currentItem.title}</span>

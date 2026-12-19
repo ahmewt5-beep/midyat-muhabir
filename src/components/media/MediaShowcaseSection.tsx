@@ -15,18 +15,18 @@ export default function MediaShowcaseSection({
   return (
     <section className="my-8" aria-label="Medya Galerisi ve Video Haber">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* SOL: SİYAH ZEMİNLİ VİDEO HABER MERKEZİ (6 KOLON) */}
-        <div className="lg:col-span-6 bg-black text-white p-5 border border-neutral-800">
+        {/* SOL: VİDEO HABER MERKEZİ (6 KOLON) */}
+        <div className="lg:col-span-6 bg-neutral-950 text-white p-5 border-t-4 border-t-red-600 border border-neutral-800">
           <div className="flex items-center justify-between pb-2.5 mb-4 border-b border-neutral-800">
             <div className="flex items-center space-x-2">
-              <div className="p-1.5 bg-white text-black">
+              <div className="p-1.5 bg-red-600 text-white">
                 <Video className="h-4 w-4" />
               </div>
               <h2 className="font-black text-sm uppercase tracking-widest">VİDEO HABER</h2>
             </div>
             <Link
               href="/video"
-              className="text-xs font-bold text-neutral-400 hover:text-white flex items-center space-x-1 transition-colors"
+              className="text-xs font-bold text-red-400 hover:text-red-300 flex items-center space-x-1 transition-colors"
             >
               <span>Tümü</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -45,15 +45,15 @@ export default function MediaShowcaseSection({
                     className="object-cover group-hover:scale-105 opacity-90 transition-all duration-300"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="h-14 w-14 rounded-full bg-white text-black flex items-center justify-center group-hover:scale-110 shadow-lg transition-transform">
-                      <Play className="h-6 w-6 fill-black ml-0.5" />
+                    <div className="h-14 w-14 rounded-full bg-red-600 text-white flex items-center justify-center group-hover:scale-110 shadow-lg transition-transform">
+                      <Play className="h-6 w-6 fill-white ml-0.5" />
                     </div>
                   </div>
-                  <span className="absolute bottom-2 right-2 bg-black/90 text-white text-[10px] font-mono font-bold px-2 py-0.5 border border-neutral-700">
+                  <span className="absolute bottom-2 right-2 bg-black/90 text-white text-[10px] font-mono font-bold px-2 py-0.5 border border-red-600/60">
                     {videos[0].duration}
                   </span>
                 </div>
-                <h3 className="font-masthead font-black text-sm sm:text-base text-white group-hover:underline line-clamp-2">
+                <h3 className="font-masthead font-black text-sm sm:text-base text-white group-hover:text-red-400 line-clamp-2 transition-colors">
                   {videos[0].title}
                 </h3>
               </Link>
@@ -72,15 +72,15 @@ export default function MediaShowcaseSection({
                     className="object-cover group-hover:scale-105 transition-transform"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="h-8 w-8 rounded-full bg-white/90 text-black flex items-center justify-center">
-                      <Play className="h-4 w-4 fill-black ml-0.5" />
+                    <div className="h-8 w-8 rounded-full bg-red-600/95 text-white flex items-center justify-center">
+                      <Play className="h-4 w-4 fill-white ml-0.5" />
                     </div>
                   </div>
                   <span className="absolute bottom-1 right-1 bg-black/90 text-white text-[9px] font-mono px-1">
                     {v.duration}
                   </span>
                 </div>
-                <h4 className="text-xs font-bold text-neutral-200 group-hover:underline line-clamp-2">
+                <h4 className="text-xs font-bold text-neutral-200 group-hover:text-red-400 line-clamp-2 transition-colors">
                   {v.title}
                 </h4>
               </Link>
@@ -88,11 +88,11 @@ export default function MediaShowcaseSection({
           </div>
         </div>
 
-        {/* SAĞ: BEYAZ ZEMİNLİ FOTO GALERİ VİTRİNİ (6 KOLON) */}
-        <div className="lg:col-span-6 bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 p-5">
-          <div className="flex items-center justify-between pb-2.5 mb-4 border-b-2 border-black dark:border-white">
+        {/* SAĞ: FOTO GALERİ VİTRİNİ (6 KOLON) */}
+        <div className="lg:col-span-6 bg-white dark:bg-[#121215] border-t-4 border-t-blue-600 border border-neutral-200 dark:border-neutral-800 p-5">
+          <div className="flex items-center justify-between pb-2.5 mb-4 border-b-2 border-blue-600">
             <div className="flex items-center space-x-2">
-              <div className="p-1.5 bg-black dark:bg-white text-white dark:text-black">
+              <div className="p-1.5 bg-blue-600 text-white">
                 <Camera className="h-4 w-4" />
               </div>
               <h2 className="font-black text-sm uppercase tracking-widest text-black dark:text-white">
@@ -101,7 +101,7 @@ export default function MediaShowcaseSection({
             </div>
             <Link
               href="/galeri"
-              className="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white flex items-center space-x-1 transition-colors"
+              className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center space-x-1 transition-colors"
             >
               <span>Tümü</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export default function MediaShowcaseSection({
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute top-2.5 right-2.5 bg-black text-white text-[10px] font-black px-2.5 py-1 flex items-center space-x-1">
+                  <div className="absolute top-2.5 right-2.5 bg-blue-600 text-white text-[10px] font-black px-2.5 py-1 flex items-center space-x-1">
                     <Camera className="h-3 w-3" />
                     <span>{galleries[0].itemCount} FOTOĞRAF</span>
                   </div>

@@ -93,8 +93,8 @@ export default function Header({ headerAd = null }: HeaderProps) {
         </div>
       </div>
 
-      {/* 3. ANA KATEGORİ NAVİGASYONU (Siyah Bant Üstünde Keskin Beyaz Tipografi) */}
-      <div className="sticky top-0 z-40 bg-black text-white shadow-sm border-b border-neutral-800">
+      {/* 3. ANA KATEGORİ NAVİGASYONU (Kırmızı Basın Çizgili Siyah Bant) */}
+      <div className="sticky top-0 z-40 bg-neutral-950 text-white shadow-sm border-b-2 border-red-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-12">
             {/* Masaüstü Menü */}
@@ -110,8 +110,8 @@ export default function Header({ headerAd = null }: HeaderProps) {
                     href={item.href}
                     className={`px-2.5 py-1.5 text-[11px] font-black tracking-wider transition-colors whitespace-nowrap ${
                       active
-                        ? "bg-white text-black"
-                        : "text-neutral-300 hover:text-white hover:bg-neutral-900"
+                        ? "bg-red-600 text-white"
+                        : "text-neutral-200 hover:text-white hover:bg-neutral-800"
                     }`}
                   >
                     {item.name}
@@ -153,7 +153,7 @@ export default function Header({ headerAd = null }: HeaderProps) {
               >
                 <Bookmark className="h-4 w-4" />
                 {savedCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-white text-black text-[9px] font-black flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-red-600 text-white text-[9px] font-black flex items-center justify-center">
                     {savedCount > 99 ? "99+" : savedCount}
                   </span>
                 )}
@@ -209,7 +209,7 @@ export default function Header({ headerAd = null }: HeaderProps) {
               ) : (
                 <Link
                   href="/login"
-                  className="flex items-center space-x-1.5 px-3 py-1.5 bg-white text-black hover:bg-neutral-200 text-xs font-black tracking-wider transition-colors"
+                  className="flex items-center space-x-1.5 px-3 py-1.5 bg-red-600 text-white hover:bg-red-700 text-xs font-black tracking-wider transition-colors"
                 >
                   <User className="h-3.5 w-3.5" />
                   <span>GİRİŞ</span>
@@ -316,7 +316,7 @@ export default function Header({ headerAd = null }: HeaderProps) {
             <Link
               href="/ihbar"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 bg-white text-black font-black text-center"
+              className="px-3 py-2 bg-red-600 text-white font-black text-center"
             >
               Haber İhbar Hattı
             </Link>

@@ -41,10 +41,10 @@ export default async function IhbarPage() {
         </Link>
       </div>
 
-      {/* Siyah-Beyaz Gazete Başlığı */}
-      <div className="border-t-4 border-b-2 border-black dark:border-white py-5 mb-8">
-        <div className="flex items-center space-x-2 text-[11px] font-black uppercase tracking-[0.25em] text-neutral-500 mb-2">
-          <Megaphone className="h-4 w-4 text-black dark:text-white" />
+      {/* Gazete Başlığı */}
+      <div className="border-t-4 border-t-red-600 border-b-2 border-black dark:border-white py-5 mb-8">
+        <div className="flex items-center space-x-2 text-[11px] font-black uppercase tracking-[0.25em] text-red-600 dark:text-red-400 mb-2">
+          <Megaphone className="h-4 w-4" />
           <span>DOĞRUDAN YAZI İŞLERİ MASASI</span>
         </div>
         <h1 className="font-masthead text-3xl sm:text-4xl font-black text-black dark:text-white tracking-tight">
@@ -77,7 +77,7 @@ export default async function IhbarPage() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center space-x-2 w-full py-3 bg-white text-black font-black text-xs uppercase tracking-wider hover:bg-neutral-200 transition-colors"
+              className="flex items-center justify-center space-x-2 w-full py-3 bg-emerald-600 text-white font-black text-xs uppercase tracking-wider hover:bg-emerald-700 transition-colors"
             >
               <MessageSquare className="h-4 w-4" />
               <span>WhatsApp İhbar Hattı</span>

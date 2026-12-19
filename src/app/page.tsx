@@ -157,8 +157,8 @@ export default async function HomePage() {
 
             {/* EN ÇOK OKUNANLAR */}
             <div className="bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 p-4">
-              <div className="flex items-center space-x-2 pb-2.5 mb-3 border-b-2 border-black dark:border-white">
-                <TrendingUp className="h-4 w-4 text-black dark:text-white" />
+              <div className="flex items-center space-x-2 pb-2.5 mb-3 border-b-2 border-red-600">
+                <TrendingUp className="h-4 w-4 text-red-600" />
                 <h3 className="font-black text-xs sm:text-sm uppercase tracking-widest text-black dark:text-white">
                   EN ÇOK OKUNANLAR
                 </h3>
@@ -171,11 +171,17 @@ export default async function HomePage() {
                     href={`/haberler/${item.slug}`}
                     className="group py-2.5 flex items-start space-x-3 first:pt-0 last:pb-0"
                   >
-                    <span className="flex-shrink-0 w-6 h-6 bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white font-black text-xs flex items-center justify-center group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
+                    <span
+                      className={`flex-shrink-0 w-6 h-6 font-black text-xs flex items-center justify-center transition-colors ${
+                        idx < 3
+                          ? "bg-red-600 text-white"
+                          : "bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white group-hover:bg-red-600 group-hover:text-white"
+                      }`}
+                    >
                       {idx + 1}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-xs font-bold text-neutral-900 dark:text-neutral-100 group-hover:underline leading-snug line-clamp-2">
+                      <h4 className="text-xs font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-red-700 dark:group-hover:text-red-400 leading-snug line-clamp-2 transition-colors">
                         {item.title}
                       </h4>
                       <span className="text-[10px] text-neutral-500 mt-1 block">
@@ -189,16 +195,16 @@ export default async function HomePage() {
 
             {/* NÖBETÇİ ECZANELER */}
             <div className="bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 p-4">
-              <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-black dark:border-white">
+              <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-red-600">
                 <div className="flex items-center space-x-2">
-                  <Moon className="h-4 w-4 text-black dark:text-white" />
+                  <Moon className="h-4 w-4 text-red-600" />
                   <h3 className="font-black text-xs sm:text-sm uppercase tracking-widest text-black dark:text-white">
                     NÖBETÇİ ECZANELER
                   </h3>
                 </div>
                 <Link
                   href="/ecza"
-                  className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:underline"
+                  className="text-[11px] font-bold text-red-600 dark:text-red-400 hover:underline"
                 >
                   Harita &rarr;
                 </Link>
@@ -208,11 +214,11 @@ export default async function HomePage() {
                 {dutyPharmacies.slice(0, 3).map((p) => (
                   <div
                     key={p.id}
-                    className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800"
+                    className="p-3 bg-red-50/50 dark:bg-neutral-900 border border-red-200/70 dark:border-neutral-800"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h4 className="font-black text-xs text-black dark:text-white">{p.name}</h4>
-                      <span className="bg-black dark:bg-white text-white dark:text-black text-[9px] font-black px-1.5 py-0.5 uppercase tracking-wider">
+                      <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 uppercase tracking-wider">
                         Nöbetçi
                       </span>
                     </div>
@@ -221,7 +227,7 @@ export default async function HomePage() {
                     </p>
                     <a
                       href={`tel:${p.phone.replace(/\s+/g, "")}`}
-                      className="mt-2 inline-flex items-center space-x-1 text-[11px] font-black text-black dark:text-white hover:underline"
+                      className="mt-2 inline-flex items-center space-x-1 text-[11px] font-black text-red-700 dark:text-red-400 hover:underline"
                     >
                       <Phone className="h-3 w-3" />
                       <span>{p.phone}</span>
@@ -239,16 +245,16 @@ export default async function HomePage() {
 
             {/* VEFAT & TAZİYE İLANLARI */}
             <div className="bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 p-4">
-              <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-black dark:border-white">
+              <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-amber-600">
                 <div className="flex items-center space-x-2">
-                  <Users className="h-4 w-4 text-black dark:text-white" />
+                  <Users className="h-4 w-4 text-amber-600" />
                   <h3 className="font-black text-xs sm:text-sm uppercase tracking-widest text-black dark:text-white">
                     VEFAT & TAZİYE
                   </h3>
                 </div>
                 <Link
                   href="/taziyeler"
-                  className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:underline"
+                  className="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline"
                 >
                   Tümü &rarr;
                 </Link>
@@ -258,7 +264,7 @@ export default async function HomePage() {
                 {condolences.slice(0, 3).map((c) => (
                   <div
                     key={c.id}
-                    className="p-3 bg-neutral-50 dark:bg-neutral-900 border-l-2 border-black dark:border-white border-y border-r border-neutral-200 dark:border-neutral-800"
+                    className="p-3 bg-neutral-50 dark:bg-neutral-900 border-l-4 border-l-amber-600 border-y border-r border-neutral-200 dark:border-neutral-800"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h4 className="font-black text-xs text-black dark:text-white">

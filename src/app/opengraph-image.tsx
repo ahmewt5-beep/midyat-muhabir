@@ -44,12 +44,11 @@ export default function OpenGraphImage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "34px",
+                fontSize: "44px",
                 fontWeight: 900,
-                letterSpacing: "-2px",
               }}
             >
-              MM
+              M
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "4px", color: "#d4d4d4" }}>
@@ -63,8 +62,8 @@ export default function OpenGraphImage() {
 
           <div
             style={{
-              backgroundColor: "#ffffff",
-              color: "#0a0a0a",
+              backgroundColor: "#dc2626",
+              color: "#ffffff",
               padding: "10px 22px",
               fontSize: "18px",
               fontWeight: 900,

@@ -40,13 +40,13 @@ export default async function ColumnistsPage() {
           >
             <div>
               <div className="flex items-center space-x-4 mb-4">
-                <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-black dark:border-white flex-shrink-0 bg-neutral-200">
+                <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-amber-600 flex-shrink-0 bg-neutral-200">
                   <Image
                     src={c.avatarUrl}
                     alt={c.name}
                     fill
                     sizes="64px"
-                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div>

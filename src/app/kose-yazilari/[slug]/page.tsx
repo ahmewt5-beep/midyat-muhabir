@@ -80,13 +80,13 @@ export default async function ColumnDetailPage({ params }: PageProps) {
       <header className="bg-white dark:bg-[#121215] border-2 border-black dark:border-white p-6 sm:p-8 mb-8">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
           <Link href={`/yazarlar/${author.slug}`} className="flex-shrink-0">
-            <div className="relative h-20 w-20 rounded-full overflow-hidden border-2 border-black dark:border-white mx-auto">
+            <div className="relative h-20 w-20 rounded-full overflow-hidden border-2 border-amber-600 mx-auto">
               <Image
                 src={author.avatarUrl}
                 alt={author.name}
                 fill
                 sizes="80px"
-                className="object-cover grayscale"
+                className="object-cover"
               />
             </div>
           </Link>

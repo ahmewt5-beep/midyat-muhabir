@@ -102,3 +102,78 @@ export function findCategoryByNameOrSlug(value: string): SiteCategory {
     ) || siteConfig.categories[0]
   );
 }
+
+export interface CategoryColorTheme {
+  badge: string;
+  bar: string;
+  border: string;
+  text: string;
+}
+
+const CATEGORY_COLORS: Record<string, CategoryColorTheme> = {
+  gundem: {
+    badge: "bg-red-600 text-white",
+    bar: "bg-red-600",
+    border: "border-red-600",
+    text: "text-red-600 dark:text-red-400",
+  },
+  yerel: {
+    badge: "bg-amber-700 text-white",
+    bar: "bg-amber-600",
+    border: "border-amber-600",
+    text: "text-amber-700 dark:text-amber-400",
+  },
+  asayis: {
+    badge: "bg-slate-800 text-white",
+    bar: "bg-slate-700",
+    border: "border-slate-700",
+    text: "text-slate-700 dark:text-slate-300",
+  },
+  siyaset: {
+    badge: "bg-indigo-700 text-white",
+    bar: "bg-indigo-600",
+    border: "border-indigo-600",
+    text: "text-indigo-700 dark:text-indigo-400",
+  },
+  ekonomi: {
+    badge: "bg-emerald-700 text-white",
+    bar: "bg-emerald-600",
+    border: "border-emerald-600",
+    text: "text-emerald-700 dark:text-emerald-400",
+  },
+  "kultur-sanat": {
+    badge: "bg-rose-700 text-white",
+    bar: "bg-rose-600",
+    border: "border-rose-600",
+    text: "text-rose-700 dark:text-rose-400",
+  },
+  spor: {
+    badge: "bg-green-700 text-white",
+    bar: "bg-green-600",
+    border: "border-green-600",
+    text: "text-green-700 dark:text-green-400",
+  },
+  egitim: {
+    badge: "bg-blue-700 text-white",
+    bar: "bg-blue-600",
+    border: "border-blue-600",
+    text: "text-blue-700 dark:text-blue-400",
+  },
+  dunya: {
+    badge: "bg-sky-700 text-white",
+    bar: "bg-sky-600",
+    border: "border-sky-600",
+    text: "text-sky-700 dark:text-sky-400",
+  },
+  magazin: {
+    badge: "bg-purple-700 text-white",
+    bar: "bg-purple-600",
+    border: "border-purple-600",
+    text: "text-purple-700 dark:text-purple-400",
+  },
+};
+
+export function getCategoryColor(slugOrName: string): CategoryColorTheme {
+  const cat = findCategoryByNameOrSlug(slugOrName);
+  return CATEGORY_COLORS[cat.slug] || CATEGORY_COLORS.gundem;
+}

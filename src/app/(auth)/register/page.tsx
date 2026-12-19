@@ -48,8 +48,8 @@ export default function RegisterPage() {
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full bg-white dark:bg-[#121215] border-2 border-black dark:border-white p-8 space-y-6">
         <div className="text-center space-y-2 pb-4 border-b border-neutral-200 dark:border-neutral-800">
-          <div className="inline-flex h-12 w-12 items-center justify-center bg-black dark:bg-white text-white dark:text-black font-masthead font-black text-lg">
-            MM
+          <div className="inline-flex h-12 w-12 items-center justify-center bg-black dark:bg-white text-white dark:text-black font-masthead font-black text-2xl">
+            M
           </div>
           <h1 className="font-masthead text-2xl font-black text-black dark:text-white uppercase tracking-tight">
             Okuyucu Hesabı Oluştur

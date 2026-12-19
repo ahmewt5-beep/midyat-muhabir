@@ -336,7 +336,7 @@ export default function ArticleReader({
 
                 {/* Haber İçi "İLGİLİ HABER" Kutusu (2. Paragraf Sonrası) */}
                 {showInlineRelated && relatedArticle && (
-                  <aside className="my-7 border-y-2 border-black dark:border-white py-4 bg-neutral-50 dark:bg-neutral-900/60 px-4">
+                  <aside className="my-7 border-y-2 border-red-600 py-4 bg-red-50/50 dark:bg-neutral-900/70 px-4">
                     <Link
                       href={`/haberler/${relatedArticle.slug}`}
                       className="group flex items-center gap-4"
@@ -353,14 +353,14 @@ export default function ArticleReader({
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <span className="inline-block px-1.5 py-0.5 bg-black dark:bg-white text-white dark:text-black text-[9px] font-black uppercase tracking-[0.2em] mb-1">
+                        <span className="inline-block px-1.5 py-0.5 bg-red-600 text-white text-[9px] font-black uppercase tracking-[0.2em] mb-1">
                           İLGİLİ HABER • {relatedArticle.category}
                         </span>
-                        <p className="font-masthead text-sm sm:text-base font-black text-black dark:text-white group-hover:underline leading-snug !my-0">
+                        <p className="font-masthead text-sm sm:text-base font-black text-black dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 leading-snug !my-0 transition-colors">
                           {relatedArticle.title}
                         </p>
                       </div>
-                      <ArrowUpRight className="h-5 w-5 text-black dark:text-white flex-shrink-0" />
+                      <ArrowUpRight className="h-5 w-5 text-red-600 flex-shrink-0" />
                     </Link>
                   </aside>
                 )}
@@ -391,7 +391,7 @@ export default function ArticleReader({
             href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-1.5 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+            className="px-3.5 py-1.5 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
           >
             WhatsApp
           </a>
@@ -399,7 +399,7 @@ export default function ArticleReader({
             href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-1.5 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:border-black dark:hover:border-white transition-colors"
+            className="px-3.5 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors"
           >
             Facebook
           </a>

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, getCategoryColor } from "@/lib/site-config";
 import { getPublishedNews } from "@/lib/data";
 import { Calendar, Eye, Clock, Newspaper, ChevronLeft, ChevronRight, Rss } from "lucide-react";
 import AdBanner from "@/components/ads/AdBanner";
@@ -50,6 +50,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const featured = currentPage === 1 ? pageItems[0] : undefined;
   const remaining = currentPage === 1 ? pageItems.slice(1) : pageItems;
   const baseUrl = siteConfig.url.replace(/\/$/, "");
+  const catColor = getCategoryColor(currentCategory.slug);
 
   const pageHref = (p: number) =>
     p > 1 ? `/kategori/${currentCategory.slug}?page=${p}` : `/kategori/${currentCategory.slug}`;
@@ -72,9 +73,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
       />
 
       {/* Başlık */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-6 border-b-2 border-black dark:border-white">
+      <div className={`flex flex-wrap items-center justify-between gap-3 pb-3 mb-6 border-b-2 ${catColor.border}`}>
         <div className="flex items-center space-x-3">
-          <span className="w-4 h-4 bg-black dark:bg-white inline-block" />
+          <span className={`w-4 h-4 ${catColor.bar} inline-block`} />
           <div>
             <h1 className="font-masthead text-2xl sm:text-3xl font-black text-black dark:text-white uppercase tracking-tight">
               {currentCategory.name} HABERLERİ
@@ -118,7 +119,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover"
                 />
-                <span className="absolute top-3 left-3 bg-black text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest">
+                <span className={`absolute top-3 left-3 ${catColor.badge} text-[10px] font-black px-3 py-1 uppercase tracking-widest`}>
                   ÖNE ÇIKAN • {currentCategory.name}
                 </span>
               </div>
@@ -174,7 +175,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <span className="absolute bottom-2 left-2 bg-black text-white text-[10px] font-black uppercase px-2 py-0.5">
+                      <span className={`absolute bottom-2 left-2 ${catColor.badge} text-[10px] font-black uppercase px-2 py-0.5`}>
                         {item.category}
                       </span>
                     </div>

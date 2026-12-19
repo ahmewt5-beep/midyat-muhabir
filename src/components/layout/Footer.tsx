@@ -17,16 +17,16 @@ export default function Footer({ settings }: FooterProps) {
   const address = settings?.address || siteConfig.contact.address;
 
   return (
-    <footer className="bg-black text-neutral-300 border-t-4 border-black dark:border-neutral-800 mt-auto text-xs">
-      {/* Üst Kısım: Siyah-Beyaz WhatsApp + Online Haber İhbar Bandı */}
-      <div className="bg-neutral-950 border-b border-neutral-800 py-4">
+    <footer className="bg-neutral-950 text-neutral-300 border-t-4 border-red-600 mt-auto text-xs">
+      {/* Üst Kısım: WhatsApp + Online Haber İhbar Bandı */}
+      <div className="bg-black border-b border-neutral-800 py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center space-x-2.5 text-white">
-            <MessageSquare className="h-4 w-4 flex-shrink-0" />
-            <span className="font-black text-xs uppercase tracking-widest">
+            <MessageSquare className="h-4 w-4 text-red-500 flex-shrink-0" />
+            <span className="font-black text-xs uppercase tracking-widest text-red-400">
               HABER İHBAR HATTI:
             </span>
-            <span className="text-xs text-neutral-400">
+            <span className="text-xs text-neutral-300">
               Tanık olduğunuz olayları, fotoğraf ve videoları doğrudan yazı işlerine ulaştırın.
             </span>
           </div>
@@ -34,7 +34,7 @@ export default function Footer({ settings }: FooterProps) {
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Link
               href="/ihbar"
-              className="px-4 py-2 border border-white text-white hover:bg-white hover:text-black font-black text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
+              className="px-4 py-2 bg-red-600 text-white hover:bg-red-700 font-black text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
             >
               Online İhbar Formu
             </Link>
@@ -44,7 +44,7 @@ export default function Footer({ settings }: FooterProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-white text-black hover:bg-neutral-200 font-black text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
+              className="px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 font-black text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
             >
               WhatsApp: {phone}
             </a>
@@ -67,15 +67,15 @@ export default function Footer({ settings }: FooterProps) {
             </p>
             <div className="pt-1 text-[11px] text-neutral-400 space-y-1.5">
               <div className="flex items-start space-x-2">
-                <MapPin className="h-3.5 w-3.5 text-white flex-shrink-0 mt-0.5" />
+                <MapPin className="h-3.5 w-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
                 <span>{address}</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Phone className="h-3.5 w-3.5 text-white flex-shrink-0" />
+                <Phone className="h-3.5 w-3.5 text-emerald-400 flex-shrink-0" />
                 <span>{phone}</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Mail className="h-3.5 w-3.5 text-white flex-shrink-0" />
+                <Mail className="h-3.5 w-3.5 text-red-400 flex-shrink-0" />
                 <span>{email}</span>
               </div>
             </div>

@@ -63,13 +63,13 @@ export default async function ColumnistProfilePage({ params }: PageProps) {
 
       {/* Yazar Kartı */}
       <div className="bg-white dark:bg-[#121215] border-2 border-black dark:border-white p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left mb-8">
-        <div className="relative h-24 w-24 rounded-full overflow-hidden border-2 border-black dark:border-white flex-shrink-0 bg-neutral-200">
+        <div className="relative h-24 w-24 rounded-full overflow-hidden border-2 border-amber-600 flex-shrink-0 bg-neutral-200">
           <Image
             src={author.avatarUrl}
             alt={author.name}
             fill
             sizes="96px"
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </div>
         <div>

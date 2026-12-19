@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Eye, Clock } from "lucide-react";
 import { NewsItem } from "@/lib/mock-data";
+import { getCategoryColor } from "@/lib/site-config";
 import { formatRelativeTimeTr } from "@/lib/time";
 
 interface MainHeadlineSliderProps {
@@ -62,10 +63,12 @@ export default function MainHeadlineSlider({ items, sideItems }: MainHeadlineSli
 
             <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white space-y-2.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-white text-black text-[10px] font-black uppercase tracking-widest px-2.5 py-1">
+                <span
+                  className={`${getCategoryColor(currentNews.categorySlug).badge} text-[10px] font-black uppercase tracking-widest px-2.5 py-1`}
+                >
                   {currentNews.category}
                 </span>
-                <span className="bg-black/80 text-neutral-200 text-[10px] font-bold px-2 py-0.5 border border-neutral-600 uppercase">
+                <span className="bg-black/80 text-amber-300 text-[10px] font-bold px-2 py-0.5 border border-amber-500/40 uppercase">
                   {currentNews.agency}
                 </span>
                 <span className="text-[11px] text-neutral-300 flex items-center space-x-1">
@@ -115,8 +118,8 @@ export default function MainHeadlineSlider({ items, sideItems }: MainHeadlineSli
                   onMouseEnter={() => setActiveTab(idx)}
                   className={`py-2 text-xs font-black transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
                     isActive
-                      ? "bg-white text-black"
-                      : "bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-white"
+                      ? "bg-red-600 text-white"
+                      : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800 hover:text-white"
                   }`}
                   title={`${idx + 1}. ${item.title}`}
                   aria-label={`${idx + 1}. Manşet`}
@@ -129,16 +132,16 @@ export default function MainHeadlineSlider({ items, sideItems }: MainHeadlineSli
         </div>
       </div>
 
-      {/* SAĞ: YAN MANŞET — 4'LÜ SICAK GELİŞMELER (Ana manşetten farklı haberler!) */}
+      {/* SAĞ: YAN MANŞET — 4'LÜ SICAK GELİŞMELER */}
       <div className="lg:col-span-4 flex flex-col justify-between space-y-3">
-        <div className="flex items-center justify-between pb-2 border-b-2 border-black dark:border-white">
+        <div className="flex items-center justify-between pb-2 border-b-2 border-red-600">
           <h2 className="font-black text-xs sm:text-sm uppercase tracking-widest text-black dark:text-white flex items-center">
-            <span className="w-2.5 h-2.5 bg-black dark:bg-white mr-2 inline-block" />
+            <span className="w-2.5 h-2.5 bg-red-600 mr-2 inline-block" />
             GÜNÜN SICAK GELİŞMELERİ
           </h2>
           <Link
             href="/haberler"
-            className="text-[11px] font-bold text-neutral-500 hover:text-black dark:hover:text-white"
+            className="text-[11px] font-bold text-red-600 dark:text-red-400 hover:underline"
           >
             Tümü &rarr;
           </Link>
@@ -149,7 +152,7 @@ export default function MainHeadlineSlider({ items, sideItems }: MainHeadlineSli
             <Link
               key={item.id}
               href={`/haberler/${item.slug}`}
-              className="group flex items-center space-x-3 p-2.5 bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 hover:border-black dark:hover:border-white transition-all"
+              className="group flex items-center space-x-3 p-2.5 bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 hover:border-red-600 transition-all"
             >
               <div className="relative h-20 w-28 flex-shrink-0 overflow-hidden bg-neutral-900">
                 <Image
@@ -159,7 +162,9 @@ export default function MainHeadlineSlider({ items, sideItems }: MainHeadlineSli
                   sizes="112px"
                   className="object-cover group-hover:scale-105 transition-transform duration-200"
                 />
-                <span className="absolute bottom-1 left-1 bg-black/85 text-white text-[9px] font-black uppercase px-1.5 py-0.5">
+                <span
+                  className={`absolute bottom-1 left-1 ${getCategoryColor(item.categorySlug).badge} text-[9px] font-black uppercase px-1.5 py-0.5`}
+                >
                   {item.category}
                 </span>
               </div>

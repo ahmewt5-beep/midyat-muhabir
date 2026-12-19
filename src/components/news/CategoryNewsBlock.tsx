@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { NewsItem } from "@/lib/mock-data";
+import { getCategoryColor } from "@/lib/site-config";
 
 interface CategoryNewsBlockProps {
   categoryName: string;
@@ -18,20 +19,21 @@ export default function CategoryNewsBlock({
 
   const featured = items[0];
   const listItems = items.slice(1, 5);
+  const catColor = getCategoryColor(categorySlug);
 
   return (
     <section className="bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5">
-      {/* Keskin Siyah-Beyaz Gazete Kategori Başlık Çubuğu */}
-      <div className="flex items-center justify-between pb-2.5 mb-4 border-b-2 border-black dark:border-white">
+      {/* Renkli Gazete Kategori Başlık Çubuğu */}
+      <div className={`flex items-center justify-between pb-2.5 mb-4 border-b-2 ${catColor.border}`}>
         <div className="flex items-center space-x-2">
-          <span className="w-3 h-3 bg-black dark:bg-white inline-block" />
+          <span className={`w-3 h-3 ${catColor.bar} inline-block`} />
           <h2 className="font-black text-sm sm:text-base uppercase tracking-widest text-black dark:text-white">
             {categoryName}
           </h2>
         </div>
         <Link
           href={`/kategori/${categorySlug}`}
-          className="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white flex items-center space-x-1 transition-colors"
+          className={`text-xs font-bold ${catColor.text} hover:underline flex items-center space-x-1 transition-colors`}
         >
           <span>Tümünü Gör</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -51,7 +53,9 @@ export default function CategoryNewsBlock({
                   sizes="(max-width: 768px) 100vw, 45vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <span className="absolute top-2.5 left-2.5 bg-black text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5">
+                <span
+                  className={`absolute top-2.5 left-2.5 ${catColor.badge} text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5`}
+                >
                   {featured.category}
                 </span>
               </div>
