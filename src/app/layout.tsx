@@ -13,13 +13,6 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} | ${siteConfig.slogan}`,
     template: `%s | ${siteConfig.name}`,
   },
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: "/icon.svg",
-  },
   description: siteConfig.description,
   keywords: [
     siteConfig.name,
