@@ -25,6 +25,22 @@ export function isSupabaseAdminConfigured(): boolean {
   return Boolean(getSupabaseUrl() && getSupabaseServiceRoleKey());
 }
 
+function buildSupabaseHeaders(
+  apiKey: string,
+  extra?: Record<string, string>
+): Record<string, string> {
+  const headers: Record<string, string> = {
+    apikey: apiKey,
+    ...extra,
+  };
+  // Eski JWT tabanlı anahtarlar (eyJ...) Authorization: Bearer gerektirir;
+  // yeni sb_publishable_ ve sb_secret_ anahtarları yalnızca apikey başlığı ile gönderilmelidir.
+  if (!apiKey.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${apiKey}`;
+  }
+  return headers;
+}
+
 export async function supabaseSelect<T>(
   table: string,
   queryString = "select=*",
@@ -39,11 +55,7 @@ export async function supabaseSelect<T>(
 
   try {
     const fetchOpts: RequestInit & { next?: { revalidate: number } } = {
-      headers: {
-        apikey: apiKey,
-        Authorization: `Bearer ${apiKey}`,
-        Accept: "application/json",
-      },
+      headers: buildSupabaseHeaders(apiKey, { Accept: "application/json" }),
     };
 
     if (options?.revalidate === 0 || options?.useServiceRole) {
@@ -79,12 +91,10 @@ export async function supabaseMutate<T>(
   try {
     const res = await fetch(`${supabaseUrl}/rest/v1/${table}${qs}`, {
       method,
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
+      headers: buildSupabaseHeaders(serviceKey, {
         "Content-Type": "application/json",
         Prefer: "return=representation",
-      },
+      }),
       body: body ? JSON.stringify(body) : undefined,
       cache: "no-store",
     });
@@ -115,12 +125,10 @@ export async function uploadToSupabaseStorage(
 
   const res = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${filePath}`, {
     method: "POST",
-    headers: {
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
+    headers: buildSupabaseHeaders(serviceKey, {
       "Content-Type": contentType,
       "x-upsert": "true",
-    },
+    }),
     body: new Uint8Array(buffer),
     cache: "no-store",
   });
